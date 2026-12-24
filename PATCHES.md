@@ -39,8 +39,10 @@ Rules, dungeon, monsters and texts are upstream's.
   is not part of our build.
 - `asciiverse/build.sh` (new): Linux links ncurses statically in Alpine and
   reads the system's terminfo; macOS uses the system's ncurses; Windows is
-  built in MSYS2 with static PDCurses (its console version; MSYS2 keeps the
-  header in a folder of its own and needs `PDC_WIDE` and `PDC_FORCE_UTF8`).
+  built in MSYS2 with static PDCurses, console version.
+- `vendor/pdcurses` (new): PDCurses (public domain) as Tavern ships it. MSYS2's
+  own has 64-bit characters, and the Hag keeps characters with their colors in
+  ints: there the colors were lost, and the ARM64 build crashed at the start.
 - `.github/workflows/asciiverse-release.yml` (new): av archives for all six
   targets plus SHA256SUMS, on a `*-av.*` tag.
 - `.github/workflows/asciiverse-smoke.yml`, `asciiverse/smoke-local.py` (new):

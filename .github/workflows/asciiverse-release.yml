@@ -6,7 +6,7 @@
 # Tags look like v1.0.0+20261113-av.1: upstream's version and the date of its
 # commit, then our packaging release. Linux builds are fully static (Alpine);
 # macOS builds run on a runner of each architecture against the system's
-# ncurses; Windows builds use MSYS2 with static PDCurses.
+# ncurses; Windows builds use MSYS2 with the PDCurses in vendor/.
 
 
 # Public since December 24, 2026.
@@ -104,7 +104,7 @@ jobs:
       - uses: msys2/setup-msys2@v2
         with:
           msystem: ${{ matrix.msystem }}
-          install: make zip ${{ matrix.pkg }}-cc ${{ matrix.pkg }}-pdcurses
+          install: make zip ${{ matrix.pkg }}-cc
       - name: Build
         run: |
           sh asciiverse/build.sh
