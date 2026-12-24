@@ -99,7 +99,7 @@ int main(int argc, char **argv)
 
     while (player->current_hp > 0) {
         moved = 1;
-        map_los(yp, xp, 8, (int)'.' | COLORS_BLACK | A_BOLD);
+        map_los(yp, xp, 8, (int)'.' | COLORS_SEEN | A_BOLD);
         map_los(player->y, player->x, 8, '.' | A_BOLD | COLORS_WHITE);
         refresh();
         werase(my_wins[2]);
