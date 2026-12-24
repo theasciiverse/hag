@@ -39,7 +39,8 @@ Rules, dungeon, monsters and texts are upstream's.
   is not part of our build.
 - `asciiverse/build.sh` (new): Linux links ncurses statically in Alpine and
   reads the system's terminfo; macOS uses the system's ncurses; Windows is
-  built in MSYS2 with static PDCurses.
+  built in MSYS2 with static PDCurses (its console version; MSYS2 keeps the
+  header in a folder of its own and needs `PDC_WIDE` and `PDC_FORCE_UTF8`).
 - `.github/workflows/asciiverse-release.yml` (new): av archives for all six
   targets plus SHA256SUMS, on a `*-av.*` tag.
 - `.github/workflows/asciiverse-smoke.yml`, `asciiverse/smoke-local.py` (new):

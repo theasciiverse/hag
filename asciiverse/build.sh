@@ -12,9 +12,11 @@ fi
 flags="-std=c89 -O2 -Wall -Wextra $(ls -d src/*/ | sed 's/^/-I/' | tr '\n' ' ')"
 case "$(uname -s)" in
   MINGW*|MSYS*|UCRT*|CLANG*)
-    # PDCurses defines bool, true and false from C99 on
+    # PDCurses defines bool, true and false from C99 on. MSYS2 keeps its
+    # curses.h in a folder of its own and builds the library with these defines
+    pdc="-Iasciiverse/pdcurses -I${MINGW_PREFIX:-}/include/pdcurses -DPDC_WIDE -DPDC_FORCE_UTF8"
     make clean >/dev/null
-    make CC="${CC:-cc}" CC_FLAGS="$flags -std=gnu99 -Iasciiverse/pdcurses" LINKS="-static -lpdcurses"
+    make CC="${CC:-cc}" CC_FLAGS="$flags -std=gnu99 $pdc" LINKS="-static -lpdcurses_wincon -lwinmm"
     exe=.exe ;;
   Darwin)
     make clean >/dev/null
