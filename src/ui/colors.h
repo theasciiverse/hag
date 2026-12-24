@@ -1,6 +1,6 @@
 #ifndef COLORS_H
 #define COLORS_H
-#ifdef __APPLE__
+#if defined(__APPLE__) || defined(__PDCURSES__)
     #define NCURSES_PAIRS_T int
 #endif
 extern const NCURSES_PAIRS_T COLORS_BLACK;
