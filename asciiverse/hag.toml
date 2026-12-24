@@ -1,0 +1,45 @@
+schema_version = 1
+id = "hag"
+kind = "game"
+title = "A Hag amongst the Glyphs"
+description = "The Hag laid your farm to waste. Take a sword too blunt to help down ten floors of a dungeon that is different every time, and make her pay for it."
+year = 2018
+license = "MIT"
+repo = "theasciiverse/hag"
+provenance = "Begun in February 2018 by a3qz, dontworrybhappy and johnathonnow as a return to Rogue: letters for monsters, one life, C89 and curses. If you meet one of them in a bar, the license says that you owe them a pint."
+changes = "PATCHES.md"
+topics = ["roguelike", "rogue", "dungeon-crawler", "permadeath", "procedural", "turn-based", "fantasy", "ncurses", "c"]
+genre = "roguelike"
+
+[developer]
+name = "Asciiverse"
+url = "https://asciiverse.sh"
+
+# upstream's master at 215dd4f (2026-11-13), after its v1.0.0 tag; PATCHES.md
+# in theasciiverse/hag
+[upstream]
+name = "a3qz"
+url = "https://github.com/a3qz/hag"
+
+# demos in $XDG_STATE_HOME/hag; LOG_LEVEL=debug logs to stderr
+[exec]
+game = "hag"
+args = []
+
+[min_terminal]
+cols = 80
+rows = 24
+
+[requires]
+utf8 = false
+color = "basic"
+mouse = false
+
+# 100x30, asciiverse/record-preview.sh, seed 3: two floors of rats and
+# kobolds, and the end of a farmer
+[media]
+cast = "asciiverse/hag.cast"
+thumbnail_at = 14.0
+
+[release]
+source = "github"
