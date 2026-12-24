@@ -9,6 +9,8 @@
 # ncurses; Windows builds use MSYS2 with static PDCurses.
 
 
+# Public since December 24, 2026.
+
 name: asciiverse-release
 
 on:
