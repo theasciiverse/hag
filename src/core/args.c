@@ -38,7 +38,7 @@ void parse_args(int argc, char **argv)
             printf("-r, --play   [file] demo file to replay\n");
             printf("-w, --record [file] file to save demo to\n");
             printf("-S, --speed   <speed> playback speed for --play, in ms (default 300)\n");
-            printf("\n\n--play and --record take an optional file - if these flags are used but no file is given, .demo.hag is used instead.\n");
+            printf("\n\n--play and --record take an optional file - if these flags are used but no file is given, demo.hag in the state folder is used instead ($XDG_STATE_HOME/hag, by default ~/.local/state/hag).\n");
             exit(EXIT_SUCCESS);
         case 's':
             seed = strtoul(optarg, NULL, 10);

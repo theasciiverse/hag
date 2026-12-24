@@ -1,8 +1,9 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <curses.h>
-#include <unistd.h>
 #include "demo.h"
 #include "args.h"
+#include "statedir.h"
 
 static void demo_write_header(void);
 static void demo_read_header(void);
@@ -12,16 +13,12 @@ static FILE* write_to = 0;
 
 static int demo_speed = 300;
 
-#ifdef __NEED_USLEEP__
-void usleep(long); /* needed because headers are big sad */
-#endif
-
 int demo_next(void)
 {
     int move = 0;
     if (read_from) {
         fread(&move, sizeof(move), 1, read_from);
-        usleep(1000 /*ms to us*/ * demo_speed /*ms*/);
+        napms(demo_speed);
     }
     if (!move) {
         move = getch();
@@ -54,7 +51,7 @@ static void demo_write_header(void)
 void demo_start(int mode, char* fname)
 {
     if (!fname) {
-        fname = DEMO_DEFAULT_FILE;
+        fname = mode == DEMO_NONE ? "" : state_path(DEMO_DEFAULT_FILE);
     }
     if (read_from) {
         fclose(read_from);
@@ -68,11 +65,15 @@ void demo_start(int mode, char* fname)
     default:
         break;
     case DEMO_REPLAY:
-        read_from = fopen(fname, "r");
+        read_from = fopen(fname, "rb");
         break;
     case DEMO_RECORD:
-        write_to = fopen(fname, "w");
+        write_to = fopen(fname, "wb");
         break;
+    }
+    if (mode != DEMO_NONE && !read_from && !write_to) {
+        fprintf(stderr, "Cannot open the demo %s\n", fname);
+        exit(EXIT_FAILURE);
     }
 }
 
