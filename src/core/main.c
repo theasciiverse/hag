@@ -19,6 +19,7 @@
 #include "enemy.h"
 #include "gui.h"
 #include "key.h"
+#include "log.h"
 #include "main.h"
 
 #define W 60
@@ -115,7 +116,12 @@ int main(int argc, char **argv)
         wrefresh(my_wins[0]);
         xn = xp = player->x;
         yn = yp = player->y;
+        if (!repeat_act) {
+            session_log_state(floor_get(), player->y, player->x,
+                              player->current_hp);
+        }
         if ((ch = repeat_act) || (ch = demo_next(), ch != ERR)) {
+            session_log_key(ch);
             if (ch == KEY_RESIZE) {
                 resize_wins(my_wins);
                 continue;

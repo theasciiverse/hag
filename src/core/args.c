@@ -6,9 +6,11 @@
 #include <time.h>
 #include "args.h"
 #include "demo.h"
+#include "log.h"
 static unsigned long seed;
 void parse_args(int argc, char **argv)
 {
+    char seed_note[32];
     int demo_started = 0;
     unsigned long demo_speed = 0;
     set_seed(time(NULL));
@@ -76,6 +78,8 @@ void parse_args(int argc, char **argv)
         demo_start(DEMO_NONE, 0);
     }
     demo_header();
+    sprintf(seed_note, "%lu", get_seed());
+    session_log("seed", seed_note);
 }
 
 void set_seed(unsigned long s)

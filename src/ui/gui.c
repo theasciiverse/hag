@@ -9,6 +9,7 @@
 #include "list.h"
 #include "key.h"
 #include "demo.h"
+#include "log.h"
 
 #define ACTION_LENGTH  256
 #define HISTORY_LENGTH 120
@@ -30,6 +31,7 @@ void add_action(char *s)
     int width;
     int count;
     int length = strlen(s);
+    session_log("message", s);
     getmaxyx(win, junk, width);
     width -= 2; /* the border */
     if (width > ACTION_LENGTH - 1) {
