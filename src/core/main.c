@@ -2,9 +2,7 @@
 #include <curses.h>
 #include <panel.h>
 #include <string.h>
-#include <sys/ioctl.h>
 #include <stdio.h>
-#include <unistd.h>
 #include <ctype.h>
 
 #include "demo.h"
@@ -44,8 +42,6 @@ int main(int argc, char **argv)
     int yp;
     int ch;
     int moved;
-    int numRows;
-    struct winsize w;
     item_t *item;
     player_t *player;
     enemy_t *at;
@@ -54,13 +50,6 @@ int main(int argc, char **argv)
     parse_args(argc, argv);
 
     floor_down();
-
-    /*assuming character size is 15 by 15 pixels */
-    /* getting the size of the terminal */
-    /* https://stackoverflow.com/questions/1022957/getting-terminal-width-in-c */
-    ioctl(0, TIOCGWINSZ, &w);
-
-
 
     /* Initialize curses */
     initscr();
@@ -71,7 +60,7 @@ int main(int argc, char **argv)
 
     colors_init();
 
-    init_wins(my_wins, w);
+    init_wins(my_wins);
 
     /* Attach a panel to each window *//* Order is bottom up */
     my_panels[0] = new_panel(my_wins[0]);   /* Push 0, order: stdscr-0 */
@@ -84,8 +73,7 @@ int main(int argc, char **argv)
     set_panel_userptr(my_panels[2], my_panels[0]);
 
     /*actions strings declaration */
-    numRows = w.ws_row * .25 - 2;
-    initialize_actions(numRows, my_wins[1]);
+    initialize_actions(my_wins[1]);
 
     /*ALL TEXT MUST BE PLACED BEFORE THE PANEL UPDATE */
     update_panels();
@@ -128,6 +116,10 @@ int main(int argc, char **argv)
         xn = xp = player->x;
         yn = yp = player->y;
         if ((ch = repeat_act) || (ch = demo_next(), ch != ERR)) {
+            if (ch == KEY_RESIZE) {
+                resize_wins(my_wins);
+                continue;
+            }
             if (rand() % player->luck) {
                 switch (ch) {
                 case KEY_FIGHT:

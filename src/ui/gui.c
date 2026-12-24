@@ -1,9 +1,7 @@
 #include <ncurses.h>
 #include <panel.h>
 #include <string.h>
-#include <sys/ioctl.h>
 #include <stdio.h>
-#include <unistd.h>
 #include <stdlib.h>
 #include "gui.h"
 #include "player.h"
@@ -12,7 +10,7 @@
 #include "key.h"
 #include "demo.h"
 
-#define ACTION_LENGTH  120
+#define ACTION_LENGTH  256
 #define HISTORY_LENGTH 120
 
 int junk;
@@ -24,63 +22,108 @@ WINDOW *prompt_window = 0;
 char **actions;
 char *str;
 WINDOW *win;
+WINDOW **all_wins;
 
 void add_action(char *s)
 {
     int i;
     int width;
     int count;
+    int length = strlen(s);
     getmaxyx(win, junk, width);
-    count = strlen(s) / width + 1;
+    width -= 2; /* the border */
+    if (width > ACTION_LENGTH - 1) {
+        width = ACTION_LENGTH - 1;
+    }
+    count = length ? (length - 1) / width + 1 : 1;
     for (i = count; i < HISTORY_LENGTH; i++) {
-        memset(actions[i - count], '\0', ACTION_LENGTH);
         strcpy(actions[i - count], actions[i]);
     }
     for (i = 0; i < count; i++) {
-        strncpy(actions[HISTORY_LENGTH - count + i], s + (width - 2) * i, width);
+        memset(actions[HISTORY_LENGTH - count + i], '\0', ACTION_LENGTH);
+        strncpy(actions[HISTORY_LENGTH - count + i], s + width * i, width);
     }
     werase(win);
     print_action();
 }
 
-void initialize_actions(int n, WINDOW * w)
+void initialize_actions(WINDOW * w)
 {
     int i;
-    nelems = n;
-    scroll_back = HISTORY_LENGTH - nelems;
     win = w;
     actions = (char**)malloc(HISTORY_LENGTH * sizeof(char *));
     for (i = 0; i < HISTORY_LENGTH; i++) {
         actions[i] = (char*)malloc(ACTION_LENGTH * sizeof(char));
         memset(actions[i], '\0', ACTION_LENGTH);
     }
+    resize_actions();
+}
+
+/* As many lines as the window shows, scrolled to the end */
+void resize_actions(void)
+{
+    getmaxyx(win, nelems, junk);
+    nelems -= 2;
+    scroll_back = HISTORY_LENGTH - nelems;
 }
 
 
 /* Put all the windows */
-void init_wins(WINDOW ** wins, struct winsize w)
-{                               /*int n) */
-    char label[80];
+void init_wins(WINDOW ** wins)
+{
+    int i;
 
-    /*HEIGHT WIDTH Y X (order of inputs for newwin) */
-    /*storing the height and width of the terminal */
-    int NLINES = w.ws_row;
-    int NCOLS = w.ws_col;
+    all_wins = wins;
+    /*top left is the map, bottom the log, top right the stats */
+    for (i = 0; i < 3; i++) {
+        wins[i] = newwin(1, 1, 0, 0);
+    }
+    layout_wins(wins);
+}
 
-    /*top left   */
-    wins[0] = newwin(NLINES * .75, NCOLS / 2, 0, 0);
-    sprintf(label, "Window Number %d", 1);
-    win_show(wins[0]);
+/* Fit the windows to the screen, at the start and when its size changes */
+void layout_wins(WINDOW ** wins)
+{
+    int lines;
+    int cols;
+    int top;
+    int i;
 
-    /*bottom  */
-    wins[1] = newwin(NLINES * .25, NCOLS, NLINES * .75, 0);
-    sprintf(label, "%i %i", (int)(NLINES * .75) * 15, 0);
-    win_show(wins[1]);
+    getmaxyx(stdscr, lines, cols);
+    if (lines < 12) {
+        lines = 12;
+    }
+    if (cols < 20) {
+        cols = 20;
+    }
+    top = lines * 3 / 4;
+    for (i = 0; i < 3; i++) {
+        wresize(wins[i], 1, 1);
+        mvwin(wins[i], 0, 0);
+    }
+    /*HEIGHT WIDTH (order of inputs for wresize), then Y X for mvwin */
+    wresize(wins[0], top, cols / 2);
+    wresize(wins[1], lines - top, cols);
+    mvwin(wins[1], top, 0);
+    wresize(wins[2], top, cols - cols / 2);
+    mvwin(wins[2], 0, cols / 2);
+    for (i = 0; i < 3; i++) {
+        werase(wins[i]);
+        win_show(wins[i]);
+    }
+}
 
-    /*top right */
-    wins[2] = newwin(NLINES * .75, NCOLS / 2, 0, NCOLS * .5);
-    sprintf(label, "%i %f", 0, ((int)NCOLS * .5 * 15));
-    win_show(wins[2]);
+/* The terminal changed size */
+void resize_wins(WINDOW ** wins)
+{
+#ifdef __PDCURSES__
+    resize_term(0, 0);
+#endif
+    clear();
+    refresh();
+    layout_wins(wins);
+    resize_actions();
+    print_action();
 }
 
 /* Show the window with a border and a label */
@@ -151,6 +194,7 @@ void print_action()
 char gui_prompt(char *prompt, char *answer)
 {
     char response = -1;
+    int key;
     if (!prompt_window || !answer) {
         return 0;
     }
@@ -159,7 +203,11 @@ char gui_prompt(char *prompt, char *answer)
         print_action();
         update_panels();
         refresh();
-        response = demo_next();
+        key = demo_next();
+        if (key == KEY_RESIZE) {
+            resize_wins(all_wins);
+        }
+        response = key > 0 && key < 128 ? key : -1;
     }
     return response;
 }
