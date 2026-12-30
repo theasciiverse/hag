@@ -1,16 +1,14 @@
-**THE HAG TURNED YOUR FARM TO DUST. YOU HAVE A SWORD THAT DOESN'T CUT AND NOTHING LEFT TO LOSE.**
+**THE HAG FLATTENED YOUR FARM. YOU HAVE ONE LIFE, NO SKILLS AND A SWORD THAT DOESN'T CUT. GET HER!**
 
-Yesterday you had a field, a fence and a quiet life. Then she came over the village like a cold wind, and everything she passed went gray. Nobody else is brave enough to go after her, or stupid enough. So you take the old sword from above the door, the one so blunt that it honestly makes no difference in a fight, and you go down into the glyphs.
+You were perfectly happy as a farmer. Then the Hag came down on your village and turned everything around it into a wasteland, and somebody has to do something about it. As the makers put it, you're the only one "brave (or stupid) enough" to try.
 
-Ten floors lie between you and her. The first is rats and kobolds, and don't smile: three kobolds in a doorway are the end of many farmers. Further down there are goblins, orcs, wolves, imps, griffins, and the thing that waits in the dark. At the bottom stands the Hag, who blinks across the room when you hit her, makes copies of herself to fight at her side, and calls up a snek.
+A Hag amongst the Glyphs is **a true child of Rogue**: letters for monsters, a dungeon that's different every time, and no second chances. It starts with rats and kobolds, and don't you dare smile, because three kobolds in a doorway have ended many a farmer. Then come goblins, orcs, wolves, imps and griffins. And at the bottom of ten floors stands the Hag herself, who blinks across the room when you hit her, makes copies of herself, and calls up a *snek*.
 
-There are no second chances. You die, and it's over, and the next farmer walks into a different dungeon.
-
-- **Weapons for each kind of hero**: `/` for strength, `)` for dexterity, `%` for intelligence. Every beast has one it fears and one it shrugs off
-- **Potions** that make you stronger, luckier or healthier, or weaker, or sick. Look closely with **I** before you drink, and hope that you know what you're looking at
-- **Luck** is a number, and when it runs low you trip over your own feet
-- **A clock**: stay too long on one floor and you'll hear her laughing
-- **Record a run** with `hag --record` and watch it again with `hag --play`; `hag --seed 3` gives you and a friend the same dungeon
+- **Weapons for every kind of hero**: `/` for strength, `)` for dexterity, `%` for intelligence. Every beast fears one of them and shrugs off another
+- **Potions** that make you stronger, luckier or healthier. Or weaker. Or sick. Have a good look with **I** before you gulp
+- **Luck** is a number, and when it runs out you trip over your own feet
+- **Her laugh.** Stay too long on one floor and you'll hear it
+- **Race a friend**: `hag --seed 3` gives you both the same dungeon. `hag --record` keeps your run, and `hag --play` shows it again
 
 A tip for your first hour: fight in the corridors, where they can only come one at a time, and keep moving toward the stairs.
 
@@ -29,9 +27,7 @@ A tip for your first hour: fight in the corridors, where they can only come one 
 
 ## History
 
-a3qz, dontworrybhappy and johnathonnow began digging in February 2018, out of love for Rogue, the game from 1980 that gave a whole family its name. They kept to the old rules: letters for monsters, one life, a new dungeon every time, and C as it was written in 1989. More than a dozen others have picked up a shovel since then. In November 2026, eight years after the first stone was laid, the dungeon was opened up once more, and the Hag was still sitting at the bottom of it.
-
-The authors ask one thing in return. If you ever meet one of them in a bar, you owe them a pint.
+In 1980 Rogue gave a whole family of games its name, and in February 2018 a3qz, dontworrybhappy and johnathonnow decided to do it the old way one more time: letters, one life, a new dungeon for every hero. More than a dozen others have picked up a shovel since. In November 2026, eight years on, the dungeon was opened up once more, and the Hag was still sitting at the bottom of it, waiting.
 
 ## Credits
 
